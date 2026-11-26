@@ -1,0 +1,20 @@
+{
+  "schema": "twvote-shared-design-v1",
+  "version": "v87",
+  "profile": "product_profile.js (excluded; build-time product scope)",
+  "files": {
+    "index.html": "ea2d721a0900be2851b9efeff418c3ac87cf574f5e9a09beaccf2f9f29b17f91",
+    "style.css": "9b5af4c43378a55845c19e45bd0deeafae6a7bd868fd0dee57b5a559caaa79a1",
+    "app.js": "c9dcfc751c1b93224dcf43916433e7260ca2fa31a961b8186d38276f85ffe591",
+    "viewer_core.js": "b9ccf25327d751ddb166f963854a067eb5a27d32af793abe8e75cc3535ece68d",
+    "map_engine.js": "a31e4b0c5a977ef4f543ebc7e94cbff08aee74685b1cbd0dd75d737de3d1dc7b",
+    "ui_shell.js": "5cac1ecee60413837f99aa4d3e7e394a87fd4aa733152014acd62c8bc140ce57",
+    "contest_board.js": "839f4a22964e1de456f1713ffe128979c270e9492870f88fbb795792cec7454d",
+    "navigation.js": "120b865f8008af334752c42d7eff66a5461c3e7073287a751584ace4cc992a82",
+    "data_repository.js": "32a3dec47fc9309a5c32e24c6b32ced286a33694b102cbda04d0d6a6764966bb",
+    "onboarding.js": "09a5af5faf16cb62c4356cd81a7c1fa584b3896922008ab36a914156dc0fbc07",
+    "noscript.css": "4f3bcf8ea3b8440560567bda7326d71266590714859753bee1cd0d07351cacea",
+    "not-found.css": "6df33d21925abdf022f202db4ac9ddec2811f0f3e6128c017e5b77599db97371",
+    "404.html": "733d0ba46bebc8cf5e074f9d7db5d209e4e9d89d6a714fb116d85444dd6bd787"
+  }
+}
