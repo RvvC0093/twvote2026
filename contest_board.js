@@ -144,7 +144,7 @@
 
     const sub = document.createElement("p");
     sub.className = "contest-board-sub";
-    sub.textContent = "填色看 2022 票差拉鋸度，輪替次數看跨屆搖擺 — 全臺 22 縣市盤點";
+    sub.textContent = "填色看 2026 票差拉鋸度，輪替次數看 2014–2026 跨屆搖擺 — 全臺 22 縣市盤點";
     header.appendChild(sub);
     parent.appendChild(header);
 
@@ -157,9 +157,13 @@
     }
 
     const counties = this.mayorData.counties.map((c, idx) => ({ ...c, _rank: idx + 1 }));
-    const exactPctOf = (c) => (c.margin_2022_votes != null && c.electorate_2022 > 0)
-      ? (c.margin_2022_votes / c.electorate_2022) * 100
-      : c.margin_2022_pct;
+    const exactPctOf = (c) => (c.margin_2026_votes != null && c.electorate_2026 > 0)
+      ? (c.margin_2026_votes / c.electorate_2026) * 100
+      : (c.margin_2026_pct != null
+        ? c.margin_2026_pct
+        : ((c.margin_2022_votes != null && c.electorate_2022 > 0)
+          ? (c.margin_2022_votes / c.electorate_2022) * 100
+          : c.margin_2022_pct));
     const isSwingFn = c => Boolean(c.is_swing || (c.turnover_count ?? 0) >= 1);
     const isCloseFn = c => { const p = exactPctOf(c); return p != null && p <= 3; };
     const matchFilter = (c, filterKey) => {
@@ -234,7 +238,9 @@
       const pa = exactPctOf(a) ?? 999;
       const pb = exactPctOf(b) ?? 999;
       if (this.mayorSort === "votes_asc") {
-        return (a.margin_2022_votes ?? 1e9) - (b.margin_2022_votes ?? 1e9) || pa - pb || a._rank - b._rank;
+        const av = a.margin_2026_votes ?? a.margin_2022_votes ?? 1e9;
+        const bv = b.margin_2026_votes ?? b.margin_2022_votes ?? 1e9;
+        return av - bv || pa - pb || a._rank - b._rank;
       }
       if (this.mayorSort === "turnover_desc") {
         return (b.turnover_count ?? 0) - (a.turnover_count ?? 0) || pa - pb || a._rank - b._rank;
@@ -299,7 +305,7 @@
       const swingPill = document.createElement("span");
       const hasSwing = isSwingFn(c);
       swingPill.className = `contest-swing-pill${hasSwing ? " is-swing" : ""}`;
-      swingPill.textContent = hasSwing ? `🔄 輪替 ${c.turnover_count} 次` : "近三屆同黨";
+      swingPill.textContent = hasSwing ? `🔄 輪替 ${c.turnover_count} 次` : "近四屆同黨";
       nameRow.appendChild(swingPill);
 
       main.appendChild(nameRow);
@@ -307,14 +313,15 @@
       const metaRow = document.createElement("div");
       metaRow.className = "contest-meta-row";
 
-      if (c.winner_2022) {
+      const winner = c.winner_2026 || c.winner_2022;
+      if (winner) {
         const winnerPill = document.createElement("span");
         winnerPill.className = "contest-winner-pill";
         const dot = document.createElement("span");
         dot.className = "party-dot";
-        dot.style.backgroundColor = getPartyColor(c.winner_2022.party);
+        dot.style.backgroundColor = getPartyColor(winner.party);
         winnerPill.appendChild(dot);
-        winnerPill.appendChild(document.createTextNode(c.winner_2022.name));
+        winnerPill.appendChild(document.createTextNode(winner.name));
         metaRow.appendChild(winnerPill);
       }
 
@@ -329,13 +336,12 @@
       val.className = "contest-val";
       const valNum = document.createElement("span");
       valNum.className = "contest-val-number";
-      const exactPct = (c.margin_2022_votes != null && c.electorate_2022 > 0)
-        ? (c.margin_2022_votes / c.electorate_2022) * 100
-        : c.margin_2022_pct;
+      const exactPct = exactPctOf(c);
+      const marginVotes = c.margin_2026_votes ?? c.margin_2022_votes;
       valNum.textContent = exactPct != null ? `${Number(exactPct).toFixed(3)}%` : "—";
       const valLabel = document.createElement("span");
       valLabel.className = "contest-val-label";
-      valLabel.textContent = c.margin_2022_votes != null ? `差 ${c.margin_2022_votes.toLocaleString("zh-TW")} 票` : "2022 票差";
+      valLabel.textContent = marginVotes != null ? `差 ${marginVotes.toLocaleString("zh-TW")} 票` : "2026 票差";
       val.appendChild(valNum);
       if (exactPct != null) {
         const barTrack = document.createElement("div");

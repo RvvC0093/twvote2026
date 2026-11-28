@@ -2,6 +2,8 @@
 *
 !/data/
 !/data/**/
+!/data/charts/
+!/data/charts/mayor-mobilization-2014-2026.json
 !/.gitignore
 !/.nojekyll
 !/404.html
@@ -13,6 +15,7 @@
 !/app.js
 !/checksums.json
 !/contest_board.js
+!/mobilization_charts.js
 !/data/checksums.json
 !/data/elections/councilor_2014_3363527fd4.json
 !/data/elections/councilor_2014_6ebf810bb3.json

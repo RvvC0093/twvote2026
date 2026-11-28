@@ -4,9 +4,9 @@
   const key = 'twvote:welcome:1';
   let completed = false, step = 0, highlighted = null, opener = null, savedMapView = null;
   const steps = [
-    ['2022拉鋸選情地圖（純歷史資料）', '本服務未使用任何民意調查資料，所有數據皆為歷史資訊（選舉：2022 開票、1996–2024 歷屆趨勢與 2026-10-16 名冊；人口：2026-05-31 戶籍人口；圖資：2025 年內政部界圖）。評估選情應考量現實狀態。', '#app-title'],
-    ['快速定位選區', '點擊地圖或使用搜尋功能，可快速查詢全臺各縣市、鄉鎮市區及候選人。', '[data-tour-anchor=search]'],
-    ['圖例與指標切換', '上方圖例可隨時查閱 2022 票差級距，並可切換不同選情指標或縮放地圖視野。', '[data-tour-anchor=map-controls]'],
+    ['2026 縣市長開票與拉鋸地圖', '本服務未使用任何民意調查資料，所有數據皆為中選會官方開票統計（涵蓋 2014–2026 年縣市長、1996–2024 年總統）與 2025 年內政部界圖。', '#app-title'],
+    ['快速定位選區', '點擊地圖或使用搜尋功能，可快速查詢全臺各縣市、鄉鎮市區及候選人。可由上方切換「催票率互動圖表」分頁。', '[data-tour-anchor=search]'],
+    ['圖例與指標切換', '上方圖例可隨時查閱 2026 票差級距，並可切換不同選情指標或縮放地圖視野。', '[data-tour-anchor=map-controls]'],
     ['選區詳情面板', '展開右側面板，可查看該行政區的歷屆政黨得票趨勢、候選人名單與基層板塊變化。', '[data-tour-anchor=panel]']
   ];
   const dialog = document.createElement('dialog');
@@ -21,8 +21,8 @@
     for (const [action, text] of items) box.appendChild(node('button', text, {type:'button','data-action':action}));
     return box;
   }
-  dialog.append(node('h2','看懂 2022 縣市長拉鋸地圖',{id:'welcome-title'}),
-    node('p','本服務沒有使用任何民意調查資料，所有數據皆為歷史資訊：選舉資料為 2022 年縣市長開票、1996–2024 年歷屆趨勢與 2026-10-16 候選人名冊；人口資料為 2026-05-31 戶籍人口；圖資為 2025 年內政部村里界圖。評估最新選情時建議結合現實局勢綜合考量。'),
+  dialog.append(node('h2','看懂 2026 縣市長開票與催票率地圖',{id:'welcome-title'}),
+    node('p','本服務沒有使用任何民意調查資料，所有數據皆為官方公開開票統計：縣市長開票已更新至 2026-11-28 最終 100% 完票結果，搭配 2014–2026 歷屆村里級催票率分布與互動圖表，並可由頂部切換專屬的「催票率互動圖表」分頁。'),
     actions([['skip','直接開始'],['tour','看 4 步操作']]));
   const coach = document.createElement('section');
   coach.className = 'tour-coach'; coach.hidden = true; coach.setAttribute('aria-label', '操作導覽');

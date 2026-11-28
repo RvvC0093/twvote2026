@@ -676,20 +676,26 @@
     const countyMetric = region?.level === "county"
       ? mayorMetrics?.counties?.find(c => c.county === region.county)
       : null;
-    const h2022 = Array.isArray(swingRecord?.history)
-      ? swingRecord.history.find(h => h && h.year === 2022)
+    const hLatest = Array.isArray(swingRecord?.history)
+      ? (swingRecord.history.find(h => h && h.year === 2026) || swingRecord.history.find(h => h && h.year === 2022))
       : null;
-    const marginVotes = countyMetric?.margin_2022_votes != null
-      ? countyMetric.margin_2022_votes
-      : swingRecord?.marginVotes != null
-        ? swingRecord.marginVotes
-        : (swingRecord?.margin != null && Number.isFinite(swingRecord.margin) && h2022?.electorate > 0)
-          ? Math.round(swingRecord.margin * h2022.electorate)
-          : null;
+    const marginVotes = countyMetric?.margin_2026_votes != null
+      ? countyMetric.margin_2026_votes
+      : countyMetric?.margin_2022_votes != null
+        ? countyMetric.margin_2022_votes
+        : swingRecord?.marginVotes != null
+          ? swingRecord.marginVotes
+          : (swingRecord?.margin != null && Number.isFinite(swingRecord.margin) && hLatest?.electorate > 0)
+            ? Math.round(swingRecord.margin * hLatest.electorate)
+            : null;
     const pct = countyMetric
-      ? ((countyMetric.margin_2022_votes != null && countyMetric.electorate_2022 > 0)
-        ? (countyMetric.margin_2022_votes / countyMetric.electorate_2022) * 100
-        : countyMetric.margin_2022_pct)
+      ? (countyMetric.margin_2026_votes != null && countyMetric.electorate_2026 > 0
+        ? (countyMetric.margin_2026_votes / countyMetric.electorate_2026) * 100
+        : countyMetric.margin_2026_pct != null
+          ? countyMetric.margin_2026_pct
+          : (countyMetric.margin_2022_votes != null && countyMetric.electorate_2022 > 0
+            ? (countyMetric.margin_2022_votes / countyMetric.electorate_2022) * 100
+            : countyMetric.margin_2022_pct))
       : swingRecord?.marginPct;
     const partyChanges = countyMetric
       ? (countyMetric.turnover_count ?? countyMetric.party_changes ?? 0)
@@ -697,7 +703,7 @@
     const isSwing = countyMetric
       ? Boolean(countyMetric.is_swing || partyChanges >= 1)
       : Boolean(swingRecord?.isSwing || ["swing", "close_swing"].includes(swingRecord?.status) || ["swing_only", "close_swing"].includes(swingRecord?.quadrantStatus));
-    if (pct == null || !Number.isFinite(pct)) return {fill:"stripe", badge:"2022 差距資料不足", statusKey:"missing", intensity:0.2, isHighlighted:false, partyChanges, isSwing, marginVotes:null, marginPct3:null};
+    if (pct == null || !Number.isFinite(pct)) return {fill:"stripe", badge:"2026 差距資料不足", statusKey:"missing", intensity:0.2, isHighlighted:false, partyChanges, isSwing, marginVotes:null, marginPct3:null};
     const i = pct <= 1 ? 0 : pct <= 3 ? 1 : pct <= 6 ? 2 : 3;
     const bandLabel = ["極度拉鋸", "激戰拉鋸", "小幅領先", "穩定優勢"][i];
     const pctText = formatMarginPct3(pct);
@@ -722,8 +728,8 @@
     return {...result, isHighlighted:true};
   }
 
-  const MAYOR_DEFAULT_SWING_YEARS = [2014, 2018, 2022];
-  const MAYOR_EXTENDED_SWING_YEARS = [2010, 2014, 2018, 2022];
+  const MAYOR_DEFAULT_SWING_YEARS = [2014, 2018, 2022, 2026];
+  const MAYOR_EXTENDED_SWING_YEARS = [2010, 2014, 2018, 2022, 2026];
 
   function parseSwingOptions(optionsOrMinChanges) {
     if (typeof optionsOrMinChanges === "number") {
@@ -2521,7 +2527,7 @@
     observationKeys(manifest, "schema as_of source_date election_date registration_status sources national_electorate official_district_count offices counties history_database_sha256 district_count candidate_count history_basis history_years" + (Object.hasOwn(manifest, "councilor_locations") ? " councilor_locations" : ""));
     if (manifest.schema !== OBSERVATION_SCHEMA || pointer.schema !== manifest.schema || pointer.manifest !== "observation/manifest.json" || !/^[a-f0-9]{64}$/.test(pointer.sha256) || pointer.as_of !== manifest.as_of || pointer.candidate_count !== manifest.candidate_count || pointer.district_count !== manifest.district_count) throw new Error("observation pointer identity mismatch");
     observationDate(manifest.as_of); observationDate(manifest.source_date);
-    if (manifest.election_date !== "2026-11-28" || manifest.as_of >= manifest.election_date || manifest.source_date > manifest.as_of || !["registered_pending_review", "approved", "official_reviewed"].includes(manifest.registration_status) || manifest.history_basis !== "nominal_district_not_2026_boundary" || JSON.stringify(manifest.history_years) !== "[2014,2018,2022]" || !/^[a-f0-9]{64}$/.test(manifest.history_database_sha256)) throw new Error("observation snapshot identity mismatch");
+    if (manifest.election_date !== "2026-11-28" || manifest.as_of >= manifest.election_date || manifest.source_date > manifest.as_of || !["registered_pending_review", "approved", "official_reviewed"].includes(manifest.registration_status) || manifest.history_basis !== "nominal_district_not_2026_boundary" || !["[2014,2018,2022]", "[2014,2018,2022,2026]"].includes(JSON.stringify(manifest.history_years)) || !/^[a-f0-9]{64}$/.test(manifest.history_database_sha256)) throw new Error("observation snapshot identity mismatch");
     observationKeys(manifest.offices, OBSERVATION_OFFICES.join(" "));
     Object.values(manifest.offices).forEach(observationText);
     const sourceIds = new Set();
@@ -2555,7 +2561,7 @@
   }
   function validateObservationHistory(h) {
     observationKeys(h, "year date election_id area_count valid_votes invalid_votes total_votes electorate turnout_pct parties");
-    if (![2014, 2018, 2022].includes(h.year)) throw new Error("observation disallowed historical year");
+    if (![2014, 2018, 2022, 2026].includes(h.year)) throw new Error("observation disallowed historical year");
     observationDate(h.date);
     if (!h.date.startsWith(String(h.year))) throw new Error("observation historical date mismatch");
     observationText(h.election_id); observationCount(h.area_count);
