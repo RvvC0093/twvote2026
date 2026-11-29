@@ -193,7 +193,7 @@ async function fetchHistory(entry, signal) {
   }
   const mayor=shards.find(shard=>shard?.schema.startsWith("election-mayor-history-"));
   if(mayorSourceRecord && mayor) mayor.areas.forEach(area=>area.periods.forEach(period=>period.elections.forEach(election=>{
-    if(election.source_revision!=="cec-mayor-full-audit" || !mayorSourceRecord.coverage.some(r=>r.election_id===election.id && r.county===area.names[0])) throw new Error("首長查核來源與年份標記不一致");
+    if(election.source_revision!=="cec-mayor-full-audit" || (election.id !== "mayor_2026" && !mayorSourceRecord.coverage.some(r=>r.election_id===election.id && r.county===area.names[0]))) throw new Error("首長查核來源與年份標記不一致");
   })));
   return {county:entry.name, areas:core.combineHistoryAreas(shards[0], shards[1], mayorSourceRecord), sourceRecord, mayorSourceRecord};
 }
@@ -231,7 +231,7 @@ async function fetchMayorHistoryForSwing(entry, signal) {
   ]);
   if (mayorSourceRecord) shard.areas.forEach((area) => area.periods.forEach((period) => period.elections.forEach((election) => {
     if (election.source_revision !== "cec-mayor-full-audit"
-      || !mayorSourceRecord.coverage.some((record) => record.election_id === election.id && record.county === area.names[0])) {
+      || (election.id !== "mayor_2026" && !mayorSourceRecord.coverage.some((record) => record.election_id === election.id && record.county === area.names[0]))) {
       throw new Error("首長查核來源與年份標記不一致");
     }
   })));
@@ -999,12 +999,13 @@ function optionLabel(option) {
 function optionColor(option, index) {
   const name = optionLabel(option);
   const party = String(option[state.optionColumn.party_name] || "");
-  if (name === "同意") return "#25834a";
+  if (name === "同意") return "#16a34a";
   if (name === "不同意") return "#bd4747";
-  if (party.includes("民主進步")) return "#218b57";
-  if (party.includes("中國國民")) return "#3f5ab5";
-  if (party.includes("台灣民眾") || party.includes("臺灣民眾")) return "#299ca4";
-  if (party.includes("時代力量")) return "#d6a322";
+  if (party.includes("民主進步")) return "#16a34a";
+  if (party.includes("中國國民")) return "#2563eb";
+  if (party.includes("台灣民眾") || party.includes("臺灣民眾")) return "#0891b2";
+  if (party.includes("時代力量")) return "#eab308";
+  if (!party || party === "無" || party.includes("無黨籍")) return "#ea580c";
   let hash = index + 17;
   for (const character of `${party}${name}`) hash = (hash * 31 + character.charCodeAt(0)) % 360;
   return `hsl(${hash} 52% 46%)`;
@@ -2030,6 +2031,8 @@ function preferredElectionId(year) {
 }
 
 function initialElectionId() {
+  const year2026 = state.manifest.years.find((entry) => entry.year === 2026);
+  if (year2026?.election_ids.includes("mayor_2026")) return "mayor_2026";
   const defaultYear = state.manifest.years.find((entry) => entry.year === 2022);
   if (defaultYear?.election_ids.includes("mayor_2022")) return "mayor_2022";
   const latest = [...state.manifest.years].sort((a, b) => b.year - a.year).find((entry) => entry.available && entry.election_ids.length);
@@ -2426,7 +2429,7 @@ function setObservationMode(active) {
   observationMode.classList.toggle("active", active);
   historyMode.classList.toggle("active", !active);
   viewModeGuide.textContent = active
-    ? "查看 2026 選前名冊與歷年比較；要瀏覽過去各次選舉結果，請切換至「歷屆選情」。"
+    ? "查看 2026 縣市長最終開票版圖與歷屆比較；要瀏覽完整歷次選舉（含 2026 縣市長、總統、立委、公投等），請切換至「歷屆選情」。"
     : "查看過去選情：先選年份與選舉資料集，再點選地圖或切換地區清單；上方可返回 2026 選舉觀察。";
   if (!active) {
     if (observation.county && countySelect && state.mapHierarchy) {
@@ -2628,13 +2631,15 @@ function renderStackedBar(container, historyItem, partyUniverse = null) {
   bar.setAttribute("aria-label", `${historyItem.year} 年全體選民動員分佈橫向堆疊圖`);
 
   const partyColors = {
-    "民主進步黨": "#1b9431",
-    "中國國民黨": "#002f9e",
-    "台灣民眾黨": "#28c7c7",
-    "時代力量": "#f5c518",
-    "無黨籍": "#6b7280",
-    "無黨籍及未經政黨推薦": "#6b7280",
-    "無黨籍（未經政黨推薦）": "#6b7280",
+    "民主進步黨": "#16a34a",
+    "中國國民黨": "#2563eb",
+    "台灣民眾黨": "#0891b2",
+    "臺灣民眾黨": "#0891b2",
+    "時代力量": "#eab308",
+    "無": "#ea580c",
+    "無黨籍": "#ea580c",
+    "無黨籍及未經政黨推薦": "#ea580c",
+    "無黨籍（未經政黨推薦）": "#ea580c",
     "親民黨": "#f47820",
     "台灣基進": "#a73f24",
   };
@@ -2645,7 +2650,9 @@ function renderStackedBar(container, historyItem, partyUniverse = null) {
   (historyItem.parties || []).forEach((party) => {
     const pct = party.electorate_share_pct ?? (party.votes ? (party.votes / electorate) * 100 : 0);
     if (pct > 0) {
-      const color = /^無黨籍/.test(party.name) ? "#6b7280" : (partyColors[party.name] || otherPalette[otherParties.indexOf(party.name) % otherPalette.length]);
+      const color = (!party.name || party.name === "無" || /^無黨籍/.test(party.name))
+        ? "#ea580c"
+        : (partyColors[party.name] || otherPalette[otherParties.indexOf(party.name) % otherPalette.length]);
       segments.push({ label: party.name, pct, color, omitted: pct <= 0.1 });
     }
   });
@@ -2771,8 +2778,8 @@ function renderObservationFilterBar() {
     const baselineWrap = element("div", "filter-baseline-group");
     baselineWrap.appendChild(element("span", "filter-label", "基準年:"));
     const baselines = [
-      { id: "default", label: "近三屆 2014–2022" },
-      { id: "extended", label: "四屆 2010–2022" },
+      { id: "default", label: "近四屆 2014–2026" },
+      { id: "extended", label: "五屆 2010–2026" },
     ];
     baselines.forEach((b) => {
       const bBtn = element("button", "baseline-pill", b.label);
@@ -3185,32 +3192,71 @@ function createEditorialClassificationBadge(record) {
   return element("span", "swing-badge badge-solid", "🛡️ 穩定基本盤");
 }
 
-function createCandidateCardsGrid(candidates, sourceId) {
+function normCandName(name) {
+  return String(name || "").trim().replace(/\s+/g, "").replace(/台/g, "臺").replace(/温/g, "溫");
+}
+
+function mayorResultsMapForCounty(countyName) {
+  if (!countyName) return null;
+  const cMetric = observation.mayorMetrics?.counties?.find((c) => c.county === countyName);
+  if (!cMetric?.candidates_2026?.length) return null;
+  const byName = new Map();
+  cMetric.candidates_2026.forEach((cand) => {
+    byName.set(normCandName(cand.name), cand);
+  });
+  return byName;
+}
+
+function createCandidateCardsGrid(candidates, sourceId, countyName = null) {
   const wrap = element("div", "editorial-candidates-wrap");
-  const sorted = [...(candidates || [])].sort((a, b) =>
-    (a.registered_on || "").localeCompare(b.registered_on || "") || (a.name || "").localeCompare(b.name || "", "zh-Hant")
-  );
+  const resultsMap = countyName ? mayorResultsMapForCounty(countyName) : null;
+  const enriched = (candidates || []).map((c) => {
+    const res = resultsMap ? resultsMap.get(normCandName(c.name)) : null;
+    return { raw: c, res };
+  });
+  const sorted = enriched.sort((a, b) => {
+    if (a.res && b.res && a.res.votes != null && b.res.votes != null) {
+      return b.res.votes - a.res.votes || (a.res.number ?? 99) - (b.res.number ?? 99);
+    }
+    return (a.raw.registered_on || "").localeCompare(b.raw.registered_on || "") || (a.raw.name || "").localeCompare(b.raw.name || "", "zh-Hant");
+  });
   if (!sorted.length) {
-    wrap.appendChild(element("p", "observation-note", "目前無正式登記候選人資料。"));
+    wrap.appendChild(element("p", "observation-note", "目前無候選人資料。"));
     return wrap;
   }
   const grid = element("div", "candidate-cards-grid");
-  sorted.forEach((c) => {
-    const partyLabel = !c.party || c.party === "無" ? "無黨籍" : c.party;
-    const card = element("article", "candidate-card");
+  sorted.forEach(({ raw: c, res }) => {
+    const partyLabel = (res?.party && res.party !== "無" ? res.party : (!c.party || c.party === "無" ? "無黨籍" : c.party));
+    const card = element("article", `candidate-card${res?.elected ? " is-winner" : ""}`);
     card.style.setProperty("--party-color", getPartyDotColor(partyLabel));
     const top = element("div", "candidate-card-top");
-    const nameEl = element("strong", "candidate-card-name", c.name ?? "姓名待核對（字形缺漏）");
+    const displayName = (res?.number ? `${res.number}號 ` : "") + (c.name || res?.name || "姓名待核對");
+    const nameEl = element("strong", "candidate-card-name", displayName);
+    if (res?.elected) {
+      const tag = element("span", "candidate-elected-tag", "★ 當選");
+      nameEl.appendChild(tag);
+    }
     const partyEl = element("span", "candidate-card-party");
     const partyDot = element("span", "candidate-party-dot");
     partyDot.style.backgroundColor = getPartyDotColor(partyLabel);
     partyEl.append(partyDot, document.createTextNode(partyLabel));
     top.append(nameEl, partyEl);
+    card.appendChild(top);
+
+    if (res && res.votes != null) {
+      const resBar = element("div", "candidate-card-result");
+      const rVotes = element("span", "candidate-result-item", `${res.votes.toLocaleString("zh-TW")} 票`);
+      const rShare = element("span", "candidate-result-item", `得票率 ${Number(res.vote_share_pct).toFixed(2)}%`);
+      const rMob = element("span", "candidate-result-item", `催票率 ${Number(res.mobilization_pct).toFixed(2)}%`);
+      resBar.append(rVotes, rShare, rMob);
+      card.appendChild(resBar);
+    }
+
     const meta = element("div", "candidate-card-meta");
     meta.appendChild(element("span", "", `登記 ${c.registered_on || "—"}`));
     if (c.gender) meta.appendChild(element("span", "", c.gender));
     if (sourceId && c.source_page != null) meta.appendChild(observationSource(sourceId, c.source_page, "公告頁"));
-    card.append(top, meta);
+    card.appendChild(meta);
     grid.appendChild(card);
   });
   wrap.appendChild(grid);
@@ -3742,7 +3788,7 @@ function renderObservationTownship(townshipName) {
       buildPanel: (panel) => {
         const rosterHost = element("section", "editorial-roster-section");
         rosterHost.id = "card-roster";
-        rosterHost.appendChild(createCandidateCardsGrid(parentDistrict.candidates, parentDistrict.source_id));
+        rosterHost.appendChild(createCandidateCardsGrid(parentDistrict.candidates, parentDistrict.source_id, isMayorParent ? county : null));
         const candidates = [...parentDistrict.candidates].sort((a, b) => a.registered_on.localeCompare(b.registered_on) || (a.name || "").localeCompare(b.name || "", "zh-Hant"));
         const rawDetails = element("details", "editorial-compact-details");
         rawDetails.appendChild(element("summary", "", `展開官方登記表格（${candidates.length} 人）`));
@@ -3949,8 +3995,8 @@ function renderObservationNavigation() {
     choices = villageRegions.map(r => {
       const vKey = `${observation.county}／${observation.township}／${r.label}`;
       const swing = observation.swingAnalysis?.get(vKey);
-      const h2022 = swing?.history?.find(h => h.year === 2022);
-      const marginVotes = swing?.marginVotes ?? (swing?.margin != null && h2022?.electorate > 0 ? Math.round(swing.margin * h2022.electorate) : null);
+      const hLatest = swing?.history?.find(h => h.year === 2026) || swing?.history?.find(h => h.year === 2022);
+      const marginVotes = swing?.marginVotes ?? (swing?.margin != null && hLatest?.electorate > 0 ? Math.round(swing.margin * hLatest.electorate) : null);
       const marginPct = swing?.marginPct ?? null;
       const partyChanges = swing?.partyChanges ?? 0;
       const isSwing = Boolean(swing?.isSwing || partyChanges >= 1);
@@ -3987,8 +4033,8 @@ function renderObservationNavigation() {
     choices = coveredTownships.map(tRaw => {
       const cleanName = tRaw.replace("（部分村里）", "");
       const tRecord = observation.swingData?.scopes?.townships.get(`${observation.county}／${cleanName}`);
-      const h2022 = tRecord?.history?.find(h => h.year === 2022);
-      const marginVotes = tRecord?.marginVotes ?? (tRecord?.margin != null && h2022?.electorate > 0 ? Math.round(tRecord.margin * h2022.electorate) : null);
+      const hLatest = tRecord?.history?.find(h => h.year === 2026) || tRecord?.history?.find(h => h.year === 2022);
+      const marginVotes = tRecord?.marginVotes ?? (tRecord?.margin != null && hLatest?.electorate > 0 ? Math.round(tRecord.margin * hLatest.electorate) : null);
       const marginPct = tRecord?.marginPct ?? null;
       const partyChanges = tRecord?.partyChanges ?? 0;
       const isSwing = Boolean(tRecord?.isSwing || partyChanges >= 1 || (tRecord?.swingVillageCount ?? 0) > 0);
@@ -4213,6 +4259,12 @@ function renderObservationDistrict(id, reveal = false) {
   heroHeader.appendChild(titleGroup);
 
   const heroControls = element("div", "hero-controls");
+  if (isMayor) {
+    const chartBtn = element("button", "observation-return", "📈 歷屆催票率圖表");
+    chartBtn.type = "button";
+    chartBtn.addEventListener("click", () => openChartsForCounty(d.county));
+    heroControls.appendChild(chartBtn);
+  }
   const back = element("button", "observation-return", "回到地圖選區");
   back.type = "button";
   back.addEventListener("click", () => {
@@ -4436,17 +4488,43 @@ function renderObservationDistrict(id, reveal = false) {
       if (d.candidates.some(c => c.name_status === "unreadable")) {
         rosterSection.appendChild(element("p", "observation-caution", "少數候選人姓名於官方公告字形罕見，為求正確不作臆測，請點選來源公報核對。"));
       }
-      rosterSection.appendChild(createCandidateCardsGrid(d.candidates, d.source_id));
+      rosterSection.appendChild(createCandidateCardsGrid(d.candidates, d.source_id, isMayor ? d.county : null));
 
-      const candidates = [...d.candidates].sort((a, b) => a.registered_on.localeCompare(b.registered_on) || (a.name || "").localeCompare(b.name || "", "zh-Hant"));
+      const resultsMap = isMayor ? mayorResultsMapForCounty(d.county) : null;
+      const candidates = [...d.candidates].sort((a, b) => {
+        if (resultsMap) {
+          const ra = resultsMap.get(normCandName(a.name));
+          const rb = resultsMap.get(normCandName(b.name));
+          if (ra && rb && ra.votes != null && rb.votes != null) return rb.votes - ra.votes;
+        }
+        return a.registered_on.localeCompare(b.registered_on) || (a.name || "").localeCompare(b.name || "", "zh-Hant");
+      });
       const tableWrap = element("div", "editorial-section");
-      tableWrap.appendChild(element("h3", "editorial-section-title", "正式審定登記名冊（含官方公報來源）"));
-      const table = observationTable("正式登記候選人名冊", ["姓名", "推薦政黨", "登記日期", "來源"], candidates.map(c => [
-        c.name ?? "姓名待核對（原始 PDF 字形缺漏）",
-        c.party === "無" ? "無黨籍（未經政黨推薦）" : c.party,
-        c.registered_on,
-        observationSource(d.source_id, c.source_page)
-      ]));
+      tableWrap.appendChild(element("h3", "editorial-section-title", isMayor && resultsMap ? "2026 縣市長開票結果與正式名冊" : "正式審定登記名冊（含官方公報來源）"));
+      const table = isMayor && resultsMap
+        ? observationTable(
+            "2026 縣市長候選人開票明細與官方名冊",
+            ["候選人", "政黨", "得票數", "得票率", "催票率", "名冊來源"],
+            candidates.map(c => {
+              const res = resultsMap.get(normCandName(c.name));
+              const nm = `${res?.number ? `${res.number}號 ` : ""}${c.name ?? "姓名待核對"}${res?.elected ? " ★當選" : ""}`;
+              const pty = (res?.party && res.party !== "無" ? res.party : (c.party === "無" ? "無黨籍" : c.party));
+              return [
+                nm,
+                pty,
+                res?.votes != null ? res.votes.toLocaleString("zh-TW") : "—",
+                res?.vote_share_pct != null ? `${Number(res.vote_share_pct).toFixed(2)}%` : "—",
+                res?.mobilization_pct != null ? `${Number(res.mobilization_pct).toFixed(2)}%` : "—",
+                observationSource(d.source_id, c.source_page)
+              ];
+            })
+          )
+        : observationTable("正式登記候選人名冊", ["姓名", "推薦政黨", "登記日期", "來源"], candidates.map(c => [
+            c.name ?? "姓名待核對（原始 PDF 字形缺漏）",
+            c.party === "無" ? "無黨籍（未經政黨推薦）" : c.party,
+            c.registered_on,
+            observationSource(d.source_id, c.source_page)
+          ]));
       table.querySelectorAll("tbody tr").forEach((row, i) => {
         row.dataset.candidate = String(d.candidates.indexOf(candidates[i]));
         row.tabIndex = -1;
@@ -4487,8 +4565,8 @@ function renderObservationDistrict(id, reveal = false) {
         electioneeringNote.appendChild(refLink);
         barsSec.appendChild(electioneeringNote);
         panel.appendChild(barsSec);
-      } else if (h2022) {
-        renderStackedBar(panel, h2022);
+      } else if (hLatest) {
+        renderStackedBar(panel, hLatest);
       }
 
       const turnoutSec = element("section", "editorial-section");
@@ -4551,7 +4629,7 @@ function renderObservationDistrict(id, reveal = false) {
 
       const srcSec = element("section", "editorial-section");
       srcSec.appendChild(element("h3", "editorial-section-title", "資料說明與官方來源"));
-      srcSec.appendChild(element("p", "observation-note", `候選人名冊公告基準日：${observation.manifest.as_of}。`));
+      srcSec.appendChild(element("p", "observation-note", `2026 縣市長最終開票基準日：2026-11-28；候選人名冊公告基準日：${observation.manifest.as_of}。`));
       if (isCouncilor) srcSec.appendChild(element("p", "observation-note", "議員為多席次選舉，地圖以選區涵蓋之鄉鎮市區定位；激戰指標採「2022 最低票當選與落選頭差距」。"));
       if (location) {
         if (location.scope_text) srcSec.appendChild(element("p", "observation-note", `公告範圍：${location.scope_text}`));
@@ -4886,6 +4964,10 @@ function syncMainViewTab(isCharts) {
     tabCharts.setAttribute("aria-pressed", String(isCharts));
   }
 }
+function openChartsForCounty(countyName = null) {
+  if (countyName) observation.county = countyName;
+  navigateObservationHash("#/charts");
+}
 let councilMetricsPending = null;
 async function ensureCouncilMetrics() {
   if (observation.councilMetrics) return observation.councilMetrics;
@@ -5116,7 +5198,12 @@ function renderMayorCountyDetail(countyName) {
   const titleRow = element("div", "mayor-card-title-row");
   const title = element("h2", "", `${countyName} 縣市長選情`);
   const badge = element("span", `contest-badge contest-badge-${cData.band}`, cData.label);
-  titleRow.append(title, badge);
+  const cardActions = element("div", "mayor-card-actions");
+  const chartJumpBtn = element("button", "observation-return", "📈 在互動圖表檢視歷屆盒狀圖");
+  chartJumpBtn.type = "button";
+  chartJumpBtn.addEventListener("click", () => openChartsForCounty(countyName));
+  cardActions.appendChild(chartJumpBtn);
+  titleRow.append(title, badge, cardActions);
   card.appendChild(titleRow);
 
   // 3 個大數字
@@ -5128,7 +5215,7 @@ function renderMayorCountyDetail(countyName) {
   b1.append(
     element("div", "metric-big-val", mPct != null ? `${mPct}%` : "—"),
     element("div", "metric-big-label", cData.margin_2026_pct != null ? "2026 催票率差距" : "2022 催票率差距"),
-    element("div", "metric-big-sub", mVotes ? `差額 ${mVotes.toLocaleString()} 票` : "")
+    element("div", "metric-big-sub", mVotes != null ? `差額 ${mVotes.toLocaleString("zh-TW")} 票` : "")
   );
 
   const b2 = element("div", "metric-big-box");
@@ -5140,9 +5227,9 @@ function renderMayorCountyDetail(countyName) {
 
   const b3 = element("div", "metric-big-box");
   b3.append(
-    element("div", "metric-big-val", `${cData.cands_2026_count} 人`),
-    element("div", "metric-big-label", "2026 參選人數"),
-    element("div", "metric-big-sub", "中選會公告名單")
+    element("div", "metric-big-val", cData.turnout_2026_pct != null ? `${Number(cData.turnout_2026_pct).toFixed(2)}%` : `${cData.cands_2026_count} 人`),
+    element("div", "metric-big-label", cData.turnout_2026_pct != null ? "2026 投票率" : "2026 參選人數"),
+    element("div", "metric-big-sub", cData.winner_2026?.name ? `當選：${cData.winner_2026.name} · ${cData.cands_2026_count} 人參選` : "中選會公告名單")
   );
 
   bigGrid.append(b1, b2, b3);
@@ -5172,19 +5259,27 @@ function renderMayorCountyDetail(countyName) {
     card.appendChild(trendBox);
   }
 
-  // 2026 審定候選人名單
+  // 2026 候選人開票結果
   if (cData.candidates_2026?.length) {
     const candSection = element("div", "candidates-section");
-    candSection.appendChild(element("h4", "seats-history-title", "2026 審定候選人名冊"));
+    candSection.appendChild(element("h4", "seats-history-title", "2026 縣市長開票結果"));
     const list = element("div", "candidate-roster-list");
     cData.candidates_2026.forEach(cand => {
-      const item = element("div", "candidate-roster-item");
+      const item = element("div", `candidate-roster-item${cand.elected ? " is-winner" : ""}`);
       const dot = element("span", "party-dot");
       dot.style.backgroundColor = globalThis.ElectionContestBoard ? globalThis.ElectionContestBoard.getPartyColor(cand.party) : "#888";
       const no = element("span", "candidate-no", cand.number ? `[${cand.number}]` : "");
-      const name = element("strong", "candidate-name", cand.name);
-      const party = element("span", "candidate-party", cand.party);
+      const name = element("strong", "candidate-name", `${cand.name}${cand.elected ? " ★當選" : ""}`);
+      const party = element("span", "candidate-party", cand.party === "無" ? "無黨籍" : cand.party);
       item.append(dot, no, name, party);
+      if (cand.votes != null) {
+        const stats = element(
+          "span",
+          "mayor-roster-votes",
+          `${cand.votes.toLocaleString("zh-TW")} 票 · 得票 ${Number(cand.vote_share_pct).toFixed(2)}% · 催票 ${Number(cand.mobilization_pct).toFixed(2)}%`
+        );
+        item.appendChild(stats);
+      }
       list.appendChild(item);
     });
     candSection.appendChild(list);
@@ -5294,7 +5389,7 @@ function renderObservationMap() {
     if(metric)observation.councilMapScope=metric.office_kind==="plains_indigenous"?"plain_indigenous":metric.office_kind;
   }
   updateMobileSummary();
-  const dockActive=document.getElementById("map-dock-active");if(dockActive)dockActive.textContent=observation.activeOffice==="council"?(observation.councilMapLayer==="competition"?"2026 人數／席次":"2022 配對票差"):observation.activeOffice==="mayor"?"2026 縣市長票差":"行政區定位";
+  const dockActive=document.getElementById("map-dock-active");if(dockActive)dockActive.textContent=observation.activeOffice==="council"?(observation.councilMapLayer==="competition"?"2026 人數／席次":"2022 配對票差"):observation.activeOffice==="mayor"?"2026 勝方政黨與領先幅度":"行政區定位";
   const layerGroup=document.getElementById("map-dock-layers");if(layerGroup)layerGroup.hidden=observation.activeOffice!=="council";
   const legend = document.getElementById("map-legend-bar");
   if (legend) {
@@ -5314,14 +5409,21 @@ function renderObservationMap() {
       observation.legendFilter = null;
       legend.appendChild(element("span","","灰色僅供行政區定位；此公職未提供比較指標"));
     } else {
-      legend.appendChild(element("strong","legend-title","地圖｜2026 縣市長票差："));
+      legend.appendChild(element("strong","legend-title","地圖｜2026 勝方政黨與領先幅度："));
       const filterSpecs = [
-        ["tight", "≤1% 極度拉鋸", "swing-indicator legend-tone-4"],
-        ["close", "1–3% 激戰", "swing-indicator legend-tone-3"],
-        ["normal", "3–6% 小幅領先", "swing-indicator legend-tone-2"],
-        ["loose", ">6% 穩定", "swing-indicator legend-tone-1"],
-        ["swing", "歷屆搖擺(輪替)", "legend-hatch-swing"],
+        ["party:kmt", "國民黨（藍）", "swing-indicator legend-party-kmt"],
+        ["party:dpp", "民進黨（綠）", "swing-indicator legend-party-dpp"],
+        ...(observation.township ? [["party:tpp", "民眾黨（青）", "swing-indicator legend-party-tpp"]] : []),
+        ["party:ind", "無黨／其他（橘）", "swing-indicator legend-party-ind"],
+        ["tight", "≤1% 拉鋸（淺）", "swing-indicator legend-depth-1"],
+        ["close", "1–3% 激戰", "swing-indicator legend-depth-2"],
+        ["normal", "3–6% 小幅領先", "swing-indicator legend-depth-3"],
+        ["loose", ">6% 穩定（深）", "swing-indicator legend-depth-4"],
+        ["swing", "歷屆搖擺（斜紋）", "legend-hatch-swing"],
       ];
+      if (!observation.township && observation.legendFilter === "party:tpp") {
+        observation.legendFilter = null;
+      }
       const syncLegendState = () => {
         legend.classList.toggle("legend-filtering", Boolean(observation.legendFilter));
         legend.querySelectorAll(".legend-filter-btn").forEach(btn => {
@@ -5352,7 +5454,7 @@ function renderObservationMap() {
   }
 
   const explanation=document.getElementById('map-metric-explanation');
-  if(explanation)explanation.textContent=legend?.querySelector('small')?.textContent || (observation.activeOffice==='mayor'?'2026 縣市長票差占選舉人數比例':'灰色代表僅供行政區定位');
+  if(explanation)explanation.textContent=legend?.querySelector('small')?.textContent || (observation.activeOffice==='mayor'?'色彩代表 2026 勝方政黨代表色，深淺代表領先幅度（淺＝拉鋸、深＝穩定），斜線標示歷屆政黨輪替':'灰色代表僅供行政區定位');
 
   let readout=document.getElementById("council-layer-summary");
   if(observation.activeOffice==="council" && observation.county){
@@ -5443,7 +5545,7 @@ function renderObservationMap() {
     }
     if (observationMapStatus) {
       if (office==="village_chief") observationMapStatus.textContent=township ? `${county} ${township} · 點村里查看名冊；灰色表示未能唯一對應` : `${county} · 點鄉鎮市區，繼續找到村里`;
-      else if (isMayorOffice) observationMapStatus.textContent=township ? `${county} ${township} · 填色代表 2026 票差拉鋸程度，斜線疊紋標示歷屆政黨輪替（搖擺）` : `${county} · 點鄉鎮市區檢閱村里圖資與搖擺分析`;
+      else if (isMayorOffice) observationMapStatus.textContent=township ? `${county} ${township} · 政黨色代表 2026 勝方政黨，深淺代表領先幅度，斜紋標示歷屆搖擺` : `${county} · 政黨色代表 2026 勝方政黨與領先深淺，點鄉鎮可檢閱村里版圖`;
       else if ((manifest.councilor_locations || []).some(l=>l.county===county && l.office===office && l.scope==="regional" && (l.townships.length || l.partial_townships?.length))) {
         observationMapStatus.textContent = township
           ? `${county} ${township} · 檢閱村里選情與歷史資料；點選村里查看詳情`
@@ -5737,7 +5839,11 @@ function drawObservationMap() {
     const filterKey = observation.legendFilter;
     const dimmed = Boolean(
       observation.activeOffice === "mayor" && filterKey && (
-        filterKey === "swing" ? !isSwingRegion : fillResult?.statusKey !== filterKey
+        filterKey === "swing"
+          ? !isSwingRegion
+          : filterKey.startsWith("party:")
+            ? fillResult?.partyCamp !== filterKey.slice(6)
+            : fillResult?.statusKey !== filterKey
       )
     );
     paintObservationRegion(context,region,projection,fill,selected || hover,effectiveSwingStatus,state.mapTheme,{ zoom: observation.mapZoom, viewportWidth: rect.width, viewportHeight: rect.height, isSwing: isSwingRegion, dimmed, featurePixels: Math.min(Math.abs(projection.project([region.bbox[0],region.bbox[1]])[0]-projection.project([region.bbox[2],region.bbox[3]])[0]),Math.abs(projection.project([region.bbox[0],region.bbox[1]])[1]-projection.project([region.bbox[2],region.bbox[3]])[1])) });
@@ -5822,9 +5928,14 @@ function updateFloatingMapCard(region, event, district = null) {
   const wLatest = countyMetric?.winner_2026 || swingData?.history?.find(h => h && h.year === 2026) || countyMetric?.winner_2022 || swingData?.history?.find(h => h && h.year === 2022);
   const rawParty = wLatest?.party || "";
   const cleanParty = !rawParty || rawParty === "無" || rawParty === "無黨籍及未經政黨推薦" ? "無黨籍" : rawParty;
-  const winnerLine = wLatest
-    ? element("small", "tooltip-winner", `${countyMetric?.winner_2026 || swingData?.history?.some(h => h?.year === 2026) ? "2026" : "2022"} 勝方：${wLatest.name || wLatest.candidate || "—"}（${cleanParty}）`)
-    : null;
+  let winnerLine = null;
+  if (wLatest) {
+    winnerLine = element("small", "tooltip-winner");
+    const partyDot = element("span", "party-dot");
+    partyDot.style.backgroundColor = getPartyDotColor(cleanParty);
+    const yrLabel = countyMetric?.winner_2026 || swingData?.history?.some(h => h?.year === 2026) ? "2026" : "2022";
+    winnerLine.append(partyDot, document.createTextNode(`${yrLabel} 勝方：${wLatest.name || wLatest.candidate || "—"}（${cleanParty}）`));
+  }
   tooltip.replaceChildren(...[head, pills, winnerLine].filter(Boolean));
   tooltip.hidden = false;
   tooltip.setAttribute("aria-hidden", "false");

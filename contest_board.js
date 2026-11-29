@@ -12,19 +12,21 @@
   "use strict";
 
   const PARTY_COLORS = {
-    "民主進步黨": "#1b9438",
-    "中國國民黨": "#000095",
-    "台灣民眾黨": "#28c8c8",
-    "時代力量": "#f1be00",
+    "民主進步黨": "#16a34a",
+    "中國國民黨": "#2563eb",
+    "台灣民眾黨": "#0891b2",
+    "臺灣民眾黨": "#0891b2",
+    "時代力量": "#eab308",
     "台灣基進": "#a73f24",
     "親民黨": "#f47820",
-    "無黨籍及未經政黨推薦": "#888888",
-    "無黨籍": "#888888",
+    "無黨籍及未經政黨推薦": "#ea580c",
+    "無黨籍": "#ea580c",
+    "無": "#ea580c",
   };
 
   function getPartyColor(party) {
-    if (!party) return "#888888";
-    return PARTY_COLORS[party] || "#777777";
+    if (!party || party === "無") return "#ea580c";
+    return PARTY_COLORS[party] || "#ea580c";
   }
 
   function historicalComparable(d) {

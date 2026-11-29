@@ -4612,3 +4612,106 @@ body.charts-view-active main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ===== 2026 Election Results on Candidate Cards & Mayor Card ===== */
+
+.candidate-card.is-winner {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.candidate-elected-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent-primary-soft);
+  border: 1px solid var(--accent-primary);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.candidate-card-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.candidate-result-item {
+  white-space: nowrap;
+}
+
+.mayor-card-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.candidate-roster-item.is-winner {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.mayor-roster-votes {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+
+/* ===== 2026 Party Colors & Lead-Depth Legend Swatches ===== */
+
+.legend-party-kmt {
+  background: #2563eb;
+}
+
+.legend-party-dpp {
+  background: #16a34a;
+}
+
+.legend-party-tpp {
+  background: #0891b2;
+}
+
+.legend-party-npp {
+  background: #eab308;
+}
+
+.legend-party-ind {
+  background: #ea580c;
+}
+
+[data-theme="dark"] .legend-depth-1 { background: #cbd5e1; }
+[data-theme="dark"] .legend-depth-2 { background: #94a3b8; }
+[data-theme="dark"] .legend-depth-3 { background: #475569; }
+[data-theme="dark"] .legend-depth-4 { background: #1e293b; }
+
+[data-theme="light"] .legend-depth-1 { background: #e2e8f0; }
+[data-theme="light"] .legend-depth-2 { background: #94a3b8; }
+[data-theme="light"] .legend-depth-3 { background: #475569; }
+[data-theme="light"] .legend-depth-4 { background: #1e293b; }
+
+.tooltip-winner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-winner .party-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}

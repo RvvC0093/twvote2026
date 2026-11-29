@@ -585,6 +585,38 @@
     };
   }
 
+  const MAYOR_PARTY_RAMPS = {
+    kmt: {
+      dark: ["#7cb4f5", "#4c8ef2", "#2563eb", "#1d4ed8"],
+      light: ["#bfdbfe", "#60a5fa", "#2563eb", "#1d4ed8"],
+    },
+    dpp: {
+      dark: ["#74d99f", "#34c26f", "#16a34a", "#15803d"],
+      light: ["#bbf7d0", "#4ade80", "#16a34a", "#15803d"],
+    },
+    tpp: {
+      dark: ["#67e8f9", "#22d3ee", "#0891b2", "#0e7490"],
+      light: ["#a5f3fc", "#22d3ee", "#0891b2", "#0e7490"],
+    },
+    npp: {
+      dark: ["#fde047", "#facc15", "#eab308", "#ca8a04"],
+      light: ["#fef08a", "#facc15", "#eab308", "#ca8a04"],
+    },
+    ind: {
+      dark: ["#fdba74", "#fb923c", "#ea580c", "#c2410c"],
+      light: ["#fed7aa", "#fb923c", "#ea580c", "#c2410c"],
+    },
+  };
+
+  function classifyPartyCamp(party) {
+    const p = String(party || "");
+    if (p.includes("中國國民")) return "kmt";
+    if (p.includes("民主進步")) return "dpp";
+    if (p.includes("台灣民眾") || p.includes("臺灣民眾")) return "tpp";
+    if (p.includes("時代力量")) return "npp";
+    return "ind";
+  }
+
   function formatMarginPct3(value) {
     return value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(3);
   }
@@ -703,19 +735,26 @@
     const isSwing = countyMetric
       ? Boolean(countyMetric.is_swing || partyChanges >= 1)
       : Boolean(swingRecord?.isSwing || ["swing", "close_swing"].includes(swingRecord?.status) || ["swing_only", "close_swing"].includes(swingRecord?.quadrantStatus));
-    if (pct == null || !Number.isFinite(pct)) return {fill:"stripe", badge:"2026 差距資料不足", statusKey:"missing", intensity:0.2, isHighlighted:false, partyChanges, isSwing, marginVotes:null, marginPct3:null};
+    const rawWinnerParty = countyMetric?.winner_2026?.party || hLatest?.party || countyMetric?.winner_2022?.party || "";
+    const winnerParty = rawWinnerParty === "無" || rawWinnerParty === "無黨籍及未經政黨推薦" ? "無黨籍" : rawWinnerParty;
+    const partyCamp = rawWinnerParty ? classifyPartyCamp(rawWinnerParty) : null;
+    if (pct == null || !Number.isFinite(pct)) return {fill:"stripe", badge:"2026 差距資料不足", statusKey:"missing", intensity:0.2, isHighlighted:false, partyChanges, isSwing, partyCamp, winnerParty: winnerParty || null, marginVotes:null, marginPct3:null};
     const i = pct <= 1 ? 0 : pct <= 3 ? 1 : pct <= 6 ? 2 : 3;
     const bandLabel = ["極度拉鋸", "激戰拉鋸", "小幅領先", "穩定優勢"][i];
     const pctText = formatMarginPct3(pct);
     const votesText = marginVotes != null ? ` · 差 ${marginVotes.toLocaleString("zh-TW")} 票` : "";
+    const ramp = partyCamp && MAYOR_PARTY_RAMPS[partyCamp];
+    const partyFill = ramp ? ramp[dark ? "dark" : "light"][i] : (dark ? ["#f5b041","#c96a2b","#5c4838","#233040"] : ["#b8332a","#e07a3c","#f3c98b","#e6e2d8"])[i];
     return {
-      fill:(dark ? ["#f5b041","#c96a2b","#5c4838","#233040"] : ["#b8332a","#e07a3c","#f3c98b","#e6e2d8"])[i],
+      fill: partyFill,
       badge:`票差 ${pctText}%${votesText}（${bandLabel}）`,
       statusKey:["tight","close","normal","loose"][i],
       intensity:1-i*0.25,
       isHighlighted:false,
       partyChanges,
       isSwing,
+      partyCamp,
+      winnerParty: winnerParty || null,
       marginVotes,
       marginPct3: Number(Number(pct).toFixed(3)),
     };
@@ -761,8 +800,9 @@
       const key = area.names.join("／");
       const periods = Array.isArray(area.periods) ? area.periods : [];
       const history = [];
-      let cand2022 = null;
-      let elec2022 = null;
+      let candLatest = null;
+      let elecLatest = null;
+      let latestMarginYear = 0;
 
       cycleYears.forEach((year) => {
         const period = periods.find((p) => p && p.year === year);
@@ -780,9 +820,10 @@
             votes: sorted[0].votes,
             electorate: election.electorate,
           });
-          if (year === 2022) {
-            cand2022 = sorted;
-            elec2022 = typeof election.electorate === "number" ? election.electorate : null;
+          if (year >= latestMarginYear && (year === 2026 || year === 2022 || !candLatest)) {
+            latestMarginYear = year;
+            candLatest = sorted;
+            elecLatest = typeof election.electorate === "number" ? election.electorate : null;
           }
         }
       });
@@ -795,22 +836,22 @@
         }
       }
 
-      let isClose2022 = false;
+      let isCloseLatest = false;
       let margin = null;
       let marginVotes = null;
-      if (cand2022 && cand2022.length >= 2 && elec2022 && elec2022 > 0) {
-        marginVotes = cand2022[0].votes - cand2022[1].votes;
-        margin = marginVotes / elec2022;
+      if (candLatest && candLatest.length >= 2 && elecLatest && elecLatest > 0) {
+        marginVotes = candLatest[0].votes - candLatest[1].votes;
+        margin = marginVotes / elecLatest;
         if (margin <= marginThreshold) {
-          isClose2022 = true;
+          isCloseLatest = true;
         }
       }
 
       const isSwing = isComplete && partyChanges >= minChanges;
       let quadrantStatus = "solid";
-      if (isSwing && isClose2022) quadrantStatus = "close_swing";
-      else if (!isSwing && isClose2022) quadrantStatus = "close_only";
-      else if (isSwing && !isClose2022) quadrantStatus = "swing_only";
+      if (isSwing && isCloseLatest) quadrantStatus = "close_swing";
+      else if (!isSwing && isCloseLatest) quadrantStatus = "close_only";
+      else if (isSwing && !isCloseLatest) quadrantStatus = "swing_only";
       else quadrantStatus = "solid";
 
       const status = quadrantStatus === "solid" ? null : (quadrantStatus === "swing_only" ? "swing" : quadrantStatus);
@@ -823,7 +864,8 @@
         isComplete,
         comparableYears: history.length,
         isSwing,
-        isClose2022,
+        isClose2022: isCloseLatest,
+        isClose2026: isCloseLatest,
         margin,
         marginVotes,
         marginPct: margin !== null ? margin * 100 : null,
@@ -883,7 +925,7 @@
       if (!complete || sorted.length < 1) return;
       comparableYears += 1;
       history.push({ year, party: sorted[0].party, candidate: sorted[0].name, votes: sorted[0].votes, electorate });
-      if (year === 2022 && sorted.length >= 2) {
+      if ((year === 2026 || year === 2022) && sorted.length >= 2) {
         marginVotes = sorted[0].votes - sorted[1].votes;
         margin = marginVotes / electorate;
       }
@@ -895,12 +937,12 @@
     }
     const isComplete = comparableYears === cycleYears.length;
     const isSwing = isComplete && partyChanges >= minChanges;
-    const isClose2022 = margin !== null && margin <= marginThreshold;
+    const isCloseLatest = margin !== null && margin <= marginThreshold;
 
     let quadrantStatus = "solid";
-    if (isSwing && isClose2022) quadrantStatus = "close_swing";
-    else if (!isSwing && isClose2022) quadrantStatus = "close_only";
-    else if (isSwing && !isClose2022) quadrantStatus = "swing_only";
+    if (isSwing && isCloseLatest) quadrantStatus = "close_swing";
+    else if (!isSwing && isCloseLatest) quadrantStatus = "close_only";
+    else if (isSwing && !isCloseLatest) quadrantStatus = "swing_only";
     else quadrantStatus = "solid";
 
     const status = quadrantStatus === "solid" ? null : (quadrantStatus === "swing_only" ? "swing" : quadrantStatus);
@@ -912,7 +954,8 @@
       isComplete,
       comparableYears,
       isSwing,
-      isClose2022,
+      isClose2022: isCloseLatest,
+      isClose2026: isCloseLatest,
       margin,
       marginVotes,
       marginPct: margin === null ? null : margin * 100,
@@ -2206,7 +2249,9 @@
       || !["election-mayor-history-v2", "election-mayor-history-v3", "election-mayor-history-v4", "election-president-history-v1", "election-president-history-v2"].includes(pointer.schema)
       || !/^[a-f0-9]{64}$/.test(pointer.database_sha256)
       || pointer.database_sha256 !== databaseSha
-      || JSON.stringify(pointer.years) !== (revised ? "[1996,2000,2004,2008,2012,2016,2020,2024]" : president ? "[2000,2004,2008,2012,2016,2020,2024]" : mayorExtended ? "[2001,2002,2006,2010,2014,2018,2022]" : "[2010,2014,2018,2022]")
+      || (mayorExtended
+        ? !["[2001,2002,2006,2010,2014,2018,2022]", "[2001,2002,2006,2010,2014,2018,2022,2026]"].includes(JSON.stringify(pointer.years))
+        : JSON.stringify(pointer.years) !== (revised ? "[1996,2000,2004,2008,2012,2016,2020,2024]" : president ? "[2000,2004,2008,2012,2016,2020,2024]" : "[2010,2014,2018,2022]"))
       || !Array.isArray(pointer.counties) || pointer.counties.length > (president || mayorExtended ? 27 : 22)) {
       throw new Error("invalid mayor history pointer identity");
     }

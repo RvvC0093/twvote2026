@@ -4,6 +4,7 @@
 !/data/**/
 !/data/charts/
 !/data/charts/mayor-mobilization-2014-2026.json
+!/data/elections/mayor_2026.json
 !/.gitignore
 !/.nojekyll
 !/404.html

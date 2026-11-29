@@ -18,30 +18,54 @@
       "cands_2026_count": 4,
       "candidates_2026": [
         {
-          "name": "吳炳輝",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
-          "name": "張嘉郡",
-          "name_status": "readable",
-          "party": "中國國民黨",
-          "registered_on": "2026-09-03",
-          "source_page": 1
-        },
-        {
+          "number": 3,
           "name": "劉建國",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 178357,
+          "vote_share_pct": 49.21,
+          "mobilization_pct": 33.12,
+          "effective_mobilization_pct": 32.33,
+          "elected": true,
           "registered_on": "2026-09-04",
           "source_page": 1
         },
         {
+          "number": 2,
+          "name": "張嘉郡",
+          "name_status": "readable",
+          "party": "中國國民黨",
+          "votes": 178184,
+          "vote_share_pct": 49.16,
+          "mobilization_pct": 33.09,
+          "effective_mobilization_pct": 32.29,
+          "elected": false,
+          "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "吳炳輝",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 3103,
+          "vote_share_pct": 0.86,
+          "mobilization_pct": 0.58,
+          "effective_mobilization_pct": 0.56,
+          "elected": false,
+          "registered_on": "2026-08-31",
+          "source_page": 1
+        },
+        {
+          "number": 4,
           "name": "林佳瑜",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 2829,
+          "vote_share_pct": 0.78,
+          "mobilization_pct": 0.53,
+          "effective_mobilization_pct": 0.51,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 1
         }
@@ -142,9 +166,13 @@
         "name": "劉建國",
         "party": "民主進步黨",
         "votes": 178357,
+        "rate": 49.21,
         "vote_share_pct": 49.21,
         "mobilization_pct": 33.12
-      }
+      },
+      "total_votes_2026": 371358,
+      "valid_votes_2026": 362473,
+      "invalid_votes_2026": 8885
     },
     {
       "county": "花蓮縣",
@@ -162,30 +190,54 @@
       "cands_2026_count": 4,
       "candidates_2026": [
         {
+          "number": 3,
           "name": "游淑貞",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 63013,
+          "vote_share_pct": 37.66,
+          "mobilization_pct": 24.2,
+          "effective_mobilization_pct": 23.83,
+          "elected": true,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 2,
           "name": "張峻",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 62656,
+          "vote_share_pct": 37.45,
+          "mobilization_pct": 24.07,
+          "effective_mobilization_pct": 23.69,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 1,
           "name": "魏嘉賢",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 41013,
+          "vote_share_pct": 24.51,
+          "mobilization_pct": 15.75,
+          "effective_mobilization_pct": 15.51,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 4,
           "name": "羅佩秦",
           "name_status": "readable",
           "party": "台灣工黨",
+          "votes": 620,
+          "vote_share_pct": 0.37,
+          "mobilization_pct": 0.24,
+          "effective_mobilization_pct": 0.23,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         }
@@ -304,9 +356,13 @@
         "name": "游淑貞",
         "party": "中國國民黨",
         "votes": 63013,
+        "rate": 37.66,
         "vote_share_pct": 37.66,
         "mobilization_pct": 24.2
-      }
+      },
+      "total_votes_2026": 169944,
+      "valid_votes_2026": 167302,
+      "invalid_votes_2026": 2642
     },
     {
       "county": "臺中市",
@@ -324,23 +380,41 @@
       "cands_2026_count": 3,
       "candidates_2026": [
         {
+          "number": 1,
           "name": "何欣純",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 776310,
+          "vote_share_pct": 50.68,
+          "mobilization_pct": 32.97,
+          "effective_mobilization_pct": 32.67,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
+          "number": 3,
           "name": "江啟臣",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 741231,
+          "vote_share_pct": 48.39,
+          "mobilization_pct": 31.48,
+          "effective_mobilization_pct": 31.19,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 2,
           "name": "洪麗華",
           "name_status": "readable",
           "party": "司法正義黨",
+          "votes": 14113,
+          "vote_share_pct": 0.92,
+          "mobilization_pct": 0.6,
+          "effective_mobilization_pct": 0.59,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         }
@@ -429,9 +503,13 @@
         "name": "何欣純",
         "party": "民主進步黨",
         "votes": 776310,
+        "rate": 50.68,
         "vote_share_pct": 50.68,
         "mobilization_pct": 32.97
-      }
+      },
+      "total_votes_2026": 1545945,
+      "valid_votes_2026": 1531654,
+      "invalid_votes_2026": 14291
     },
     {
       "county": "新北市",
@@ -449,23 +527,41 @@
       "cands_2026_count": 3,
       "candidates_2026": [
         {
-          "name": "蘇巧慧",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 3,
           "name": "李四川",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 1120555,
+          "vote_share_pct": 51.21,
+          "mobilization_pct": 32.93,
+          "effective_mobilization_pct": 32.63,
+          "elected": true,
           "registered_on": "2026-09-04",
           "source_page": 1
         },
         {
+          "number": 1,
+          "name": "蘇巧慧",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 1055630,
+          "vote_share_pct": 48.25,
+          "mobilization_pct": 31.02,
+          "effective_mobilization_pct": 30.73,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 2,
           "name": "蘇輝湟",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 11833,
+          "vote_share_pct": 0.54,
+          "mobilization_pct": 0.35,
+          "effective_mobilization_pct": 0.34,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 1
         }
@@ -548,9 +644,13 @@
         "name": "李四川",
         "party": "中國國民黨",
         "votes": 1120555,
+        "rate": 51.21,
         "vote_share_pct": 51.21,
         "mobilization_pct": 32.93
-      }
+      },
+      "total_votes_2026": 2208656,
+      "valid_votes_2026": 2188018,
+      "invalid_votes_2026": 20638
     },
     {
       "county": "基隆市",
@@ -568,24 +668,42 @@
       "cands_2026_count": 3,
       "candidates_2026": [
         {
+          "number": 3,
           "name": "謝國樑",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 99915,
+          "vote_share_pct": 51.26,
+          "mobilization_pct": 32.49,
+          "effective_mobilization_pct": 32.13,
+          "elected": true,
           "registered_on": "2026-09-01",
           "source_page": 2
         },
         {
-          "name": "魏造文",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-01",
-          "source_page": 2
-        },
-        {
+          "number": 1,
           "name": "童子瑋",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 92790,
+          "vote_share_pct": 47.61,
+          "mobilization_pct": 30.17,
+          "effective_mobilization_pct": 29.84,
+          "elected": false,
           "registered_on": "2026-09-02",
+          "source_page": 2
+        },
+        {
+          "number": 2,
+          "name": "魏造文",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 2200,
+          "vote_share_pct": 1.13,
+          "mobilization_pct": 0.72,
+          "effective_mobilization_pct": 0.71,
+          "elected": false,
+          "registered_on": "2026-09-01",
           "source_page": 2
         }
       ],
@@ -703,9 +821,13 @@
         "name": "謝國樑",
         "party": "中國國民黨",
         "votes": 99915,
+        "rate": 51.26,
         "vote_share_pct": 51.26,
         "mobilization_pct": 32.49
-      }
+      },
+      "total_votes_2026": 197069,
+      "valid_votes_2026": 194905,
+      "invalid_votes_2026": 2164
     },
     {
       "county": "彰化縣",
@@ -723,31 +845,55 @@
       "cands_2026_count": 4,
       "candidates_2026": [
         {
-          "name": "陳重嘉",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
+          "number": 1,
           "name": "陳素月",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 300929,
+          "vote_share_pct": 46.24,
+          "mobilization_pct": 30.47,
+          "effective_mobilization_pct": 29.68,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
-          "name": "邱建富",
+          "number": 2,
+          "name": "魏平政",
           "name_status": "readable",
-          "party": "無",
+          "party": "中國國民黨",
+          "votes": 265486,
+          "vote_share_pct": 40.79,
+          "mobilization_pct": 26.88,
+          "effective_mobilization_pct": 26.19,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
-          "name": "魏平政",
+          "number": 3,
+          "name": "邱建富",
           "name_status": "readable",
-          "party": "中國國民黨",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 75633,
+          "vote_share_pct": 11.62,
+          "mobilization_pct": 7.66,
+          "effective_mobilization_pct": 7.46,
+          "elected": false,
           "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 4,
+          "name": "陳重嘉",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 8785,
+          "vote_share_pct": 1.35,
+          "mobilization_pct": 0.89,
+          "effective_mobilization_pct": 0.87,
+          "elected": false,
+          "registered_on": "2026-08-31",
           "source_page": 1
         }
       ],
@@ -865,9 +1011,13 @@
         "name": "陳素月",
         "party": "民主進步黨",
         "votes": 300929,
+        "rate": 46.24,
         "vote_share_pct": 46.24,
         "mobilization_pct": 30.47
-      }
+      },
+      "total_votes_2026": 668039,
+      "valid_votes_2026": 650833,
+      "invalid_votes_2026": 17206
     },
     {
       "county": "高雄市",
@@ -885,38 +1035,68 @@
       "cands_2026_count": 5,
       "candidates_2026": [
         {
-          "name": "張靜",
-          "name_status": "readable",
-          "party": "司法改革黨",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
+          "number": 5,
           "name": "賴瑞隆",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 774882,
+          "vote_share_pct": 52.9,
+          "mobilization_pct": 34.03,
+          "effective_mobilization_pct": 33.57,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
-          "name": "王肇民",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 3,
           "name": "柯志恩",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 670728,
+          "vote_share_pct": 45.79,
+          "mobilization_pct": 29.45,
+          "effective_mobilization_pct": 29.06,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 1,
+          "name": "張靜",
+          "name_status": "readable",
+          "party": "司法改革黨",
+          "votes": 7245,
+          "vote_share_pct": 0.49,
+          "mobilization_pct": 0.32,
+          "effective_mobilization_pct": 0.31,
+          "elected": false,
+          "registered_on": "2026-08-31",
+          "source_page": 1
+        },
+        {
+          "number": 4,
           "name": "洪方隆",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 6452,
+          "vote_share_pct": 0.44,
+          "mobilization_pct": 0.28,
+          "effective_mobilization_pct": 0.28,
+          "elected": false,
           "registered_on": "2026-09-04",
+          "source_page": 1
+        },
+        {
+          "number": 2,
+          "name": "王肇民",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 5564,
+          "vote_share_pct": 0.38,
+          "mobilization_pct": 0.24,
+          "effective_mobilization_pct": 0.24,
+          "elected": false,
+          "registered_on": "2026-09-02",
           "source_page": 1
         }
       ],
@@ -1034,9 +1214,13 @@
         "name": "賴瑞隆",
         "party": "民主進步黨",
         "votes": 774882,
+        "rate": 52.9,
         "vote_share_pct": 52.9,
         "mobilization_pct": 34.03
-      }
+      },
+      "total_votes_2026": 1484602,
+      "valid_votes_2026": 1464871,
+      "invalid_votes_2026": 19731
     },
     {
       "county": "臺南市",
@@ -1054,31 +1238,55 @@
       "cands_2026_count": 4,
       "candidates_2026": [
         {
-          "name": "謝龍介",
-          "name_status": "readable",
-          "party": "中國國民黨",
-          "registered_on": "2026-09-01",
-          "source_page": 1
-        },
-        {
-          "name": "蕭燐洪",
-          "name_status": "readable",
-          "party": "臺灣SoR無法黨",
-          "registered_on": "2026-09-01",
-          "source_page": 1
-        },
-        {
-          "name": "葉人文",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 3,
           "name": "陳亭妃",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 521419,
+          "vote_share_pct": 52.49,
+          "mobilization_pct": 33.7,
+          "effective_mobilization_pct": 33.25,
+          "elected": true,
           "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 2,
+          "name": "謝龍介",
+          "name_status": "readable",
+          "party": "中國國民黨",
+          "votes": 444098,
+          "vote_share_pct": 44.7,
+          "mobilization_pct": 28.7,
+          "effective_mobilization_pct": 28.32,
+          "elected": false,
+          "registered_on": "2026-09-01",
+          "source_page": 1
+        },
+        {
+          "number": 4,
+          "name": "葉人文",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 22664,
+          "vote_share_pct": 2.28,
+          "mobilization_pct": 1.46,
+          "effective_mobilization_pct": 1.45,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "蕭燐洪",
+          "name_status": "readable",
+          "party": "臺灣SoR無法黨",
+          "votes": 5260,
+          "vote_share_pct": 0.53,
+          "mobilization_pct": 0.34,
+          "effective_mobilization_pct": 0.34,
+          "elected": false,
+          "registered_on": "2026-09-01",
           "source_page": 1
         }
       ],
@@ -1202,9 +1410,13 @@
         "name": "陳亭妃",
         "party": "民主進步黨",
         "votes": 521419,
+        "rate": 52.49,
         "vote_share_pct": 52.49,
         "mobilization_pct": 33.7
-      }
+      },
+      "total_votes_2026": 1006880,
+      "valid_votes_2026": 993441,
+      "invalid_votes_2026": 13439
     },
     {
       "county": "臺北市",
@@ -1222,44 +1434,80 @@
       "cands_2026_count": 6,
       "candidates_2026": [
         {
-          "name": "郭璽",
-          "name_status": "readable",
-          "party": "台灣麻將最大黨",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
-          "name": "沈伯洋",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
-          "name": "蕭文乾",
-          "name_status": "readable",
-          "party": "臺灣SoR無法黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
-          "name": "唐新民",
-          "name_status": "readable",
-          "party": "三勢團結促進聯盟",
-          "registered_on": "2026-09-03",
-          "source_page": 1
-        },
-        {
+          "number": 5,
           "name": "蔣萬安",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 781312,
+          "vote_share_pct": 53.72,
+          "mobilization_pct": 38.75,
+          "effective_mobilization_pct": 38.46,
+          "elected": true,
           "registered_on": "2026-09-04",
           "source_page": 1
         },
         {
+          "number": 3,
+          "name": "沈伯洋",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 664586,
+          "vote_share_pct": 45.69,
+          "mobilization_pct": 32.96,
+          "effective_mobilization_pct": 32.72,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 6,
+          "name": "唐新民",
+          "name_status": "readable",
+          "party": "三勢團結促進聯盟",
+          "votes": 2911,
+          "vote_share_pct": 0.2,
+          "mobilization_pct": 0.14,
+          "effective_mobilization_pct": 0.14,
+          "elected": false,
+          "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "郭璽",
+          "name_status": "readable",
+          "party": "台灣麻將最大黨",
+          "votes": 2547,
+          "vote_share_pct": 0.18,
+          "mobilization_pct": 0.13,
+          "effective_mobilization_pct": 0.13,
+          "elected": false,
+          "registered_on": "2026-08-31",
+          "source_page": 1
+        },
+        {
+          "number": 4,
+          "name": "蕭文乾",
+          "name_status": "readable",
+          "party": "臺灣SoR無法黨",
+          "votes": 2017,
+          "vote_share_pct": 0.14,
+          "mobilization_pct": 0.1,
+          "effective_mobilization_pct": 0.1,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 2,
           "name": "林志成",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1035,
+          "vote_share_pct": 0.07,
+          "mobilization_pct": 0.05,
+          "effective_mobilization_pct": 0.05,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 1
         }
@@ -1462,9 +1710,13 @@
         "name": "蔣萬安",
         "party": "中國國民黨",
         "votes": 781312,
+        "rate": 53.72,
         "vote_share_pct": 53.72,
         "mobilization_pct": 38.75
-      }
+      },
+      "total_votes_2026": 1465498,
+      "valid_votes_2026": 1454408,
+      "invalid_votes_2026": 11090
     },
     {
       "county": "宜蘭縣",
@@ -1482,38 +1734,68 @@
       "cands_2026_count": 5,
       "candidates_2026": [
         {
-          "name": "陳宏毅",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
-          "name": "吳宗憲",
-          "name_status": "readable",
-          "party": "中國國民黨",
-          "registered_on": "2026-09-01",
-          "source_page": 1
-        },
-        {
-          "name": "劉燦輝",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-01",
-          "source_page": 1
-        },
-        {
+          "number": 1,
           "name": "林國漳",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 131828,
+          "vote_share_pct": 53.74,
+          "mobilization_pct": 35.3,
+          "effective_mobilization_pct": 34.66,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
+          "number": 3,
+          "name": "吳宗憲",
+          "name_status": "readable",
+          "party": "中國國民黨",
+          "votes": 108735,
+          "vote_share_pct": 44.33,
+          "mobilization_pct": 29.11,
+          "effective_mobilization_pct": 28.59,
+          "elected": false,
+          "registered_on": "2026-09-01",
+          "source_page": 1
+        },
+        {
+          "number": 5,
           "name": "楊鉯婷",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 2278,
+          "vote_share_pct": 0.93,
+          "mobilization_pct": 0.61,
+          "effective_mobilization_pct": 0.6,
+          "elected": false,
           "registered_on": "2026-09-04",
+          "source_page": 1
+        },
+        {
+          "number": 2,
+          "name": "陳宏毅",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1570,
+          "vote_share_pct": 0.64,
+          "mobilization_pct": 0.42,
+          "effective_mobilization_pct": 0.41,
+          "elected": false,
+          "registered_on": "2026-08-31",
+          "source_page": 1
+        },
+        {
+          "number": 4,
+          "name": "劉燦輝",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 877,
+          "vote_share_pct": 0.36,
+          "mobilization_pct": 0.23,
+          "effective_mobilization_pct": 0.23,
+          "elected": false,
+          "registered_on": "2026-09-01",
           "source_page": 1
         }
       ],
@@ -1643,9 +1925,13 @@
         "name": "林國漳",
         "party": "民主進步黨",
         "votes": 131828,
+        "rate": 53.74,
         "vote_share_pct": 53.74,
         "mobilization_pct": 35.3
-      }
+      },
+      "total_votes_2026": 249762,
+      "valid_votes_2026": 245288,
+      "invalid_votes_2026": 4474
     },
     {
       "county": "澎湖縣",
@@ -1663,45 +1949,81 @@
       "cands_2026_count": 6,
       "candidates_2026": [
         {
+          "number": 5,
+          "name": "陳振中",
+          "name_status": "readable",
+          "party": "中國國民黨",
+          "votes": 21832,
+          "vote_share_pct": 42.24,
+          "mobilization_pct": 24.11,
+          "effective_mobilization_pct": 23.65,
+          "elected": true,
+          "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 4,
           "name": "吳淑瑾",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 16198,
+          "vote_share_pct": 31.34,
+          "mobilization_pct": 17.89,
+          "effective_mobilization_pct": 17.55,
+          "elected": false,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
-          "name": "陳振中",
+          "number": 3,
+          "name": "葉竹林",
           "name_status": "readable",
-          "party": "中國國民黨",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 10313,
+          "vote_share_pct": 19.95,
+          "mobilization_pct": 11.39,
+          "effective_mobilization_pct": 11.17,
+          "elected": false,
+          "registered_on": "2026-09-04",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "許智富",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 2106,
+          "vote_share_pct": 4.07,
+          "mobilization_pct": 2.33,
+          "effective_mobilization_pct": 2.28,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
+          "number": 2,
           "name": "周倪安",
           "name_status": "readable",
           "party": "台聯黨",
+          "votes": 790,
+          "vote_share_pct": 1.53,
+          "mobilization_pct": 0.87,
+          "effective_mobilization_pct": 0.86,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
-          "name": "許智富",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-03",
-          "source_page": 1
-        },
-        {
+          "number": 6,
           "name": "陳盡川",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 449,
+          "vote_share_pct": 0.87,
+          "mobilization_pct": 0.5,
+          "effective_mobilization_pct": 0.49,
+          "elected": false,
           "registered_on": "2026-09-03",
-          "source_page": 1
-        },
-        {
-          "name": "葉竹林",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-04",
           "source_page": 1
         }
       ],
@@ -1831,9 +2153,13 @@
         "name": "陳振中",
         "party": "中國國民黨",
         "votes": 21832,
+        "rate": 42.24,
         "vote_share_pct": 42.24,
         "mobilization_pct": 24.11
-      }
+      },
+      "total_votes_2026": 52691,
+      "valid_votes_2026": 51688,
+      "invalid_votes_2026": 1003
     },
     {
       "county": "嘉義市",
@@ -1851,37 +2177,67 @@
       "cands_2026_count": 5,
       "candidates_2026": [
         {
+          "number": 4,
+          "name": "王美惠",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 69815,
+          "vote_share_pct": 53.28,
+          "mobilization_pct": 32.72,
+          "effective_mobilization_pct": 32.09,
+          "elected": true,
+          "registered_on": "2026-09-02",
+          "source_page": 2
+        },
+        {
+          "number": 3,
+          "name": "張啓楷",
+          "name_status": "readable",
+          "party": "台灣民眾黨",
+          "votes": 55364,
+          "vote_share_pct": 42.25,
+          "mobilization_pct": 25.94,
+          "effective_mobilization_pct": 25.45,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 2
+        },
+        {
+          "number": 5,
           "name": "黃宏成台灣阿成世界偉人財神總統",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 3175,
+          "vote_share_pct": 2.42,
+          "mobilization_pct": 1.49,
+          "effective_mobilization_pct": 1.46,
+          "elected": false,
           "registered_on": "2026-08-31",
           "source_page": 2
         },
         {
+          "number": 2,
           "name": "陳愷璜",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 2240,
+          "vote_share_pct": 1.71,
+          "mobilization_pct": 1.05,
+          "effective_mobilization_pct": 1.03,
+          "elected": false,
           "registered_on": "2026-09-01",
           "source_page": 2
         },
         {
-          "name": "張啓楷",
-          "name_status": "readable",
-          "party": "台灣民眾黨",
-          "registered_on": "2026-09-02",
-          "source_page": 2
-        },
-        {
-          "name": "王美惠",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-09-02",
-          "source_page": 2
-        },
-        {
+          "number": 1,
           "name": "王義成",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 440,
+          "vote_share_pct": 0.34,
+          "mobilization_pct": 0.21,
+          "effective_mobilization_pct": 0.2,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 2
         }
@@ -2024,9 +2380,13 @@
         "name": "王美惠",
         "party": "民主進步黨",
         "votes": 69815,
+        "rate": 53.28,
         "vote_share_pct": 53.28,
         "mobilization_pct": 32.72
-      }
+      },
+      "total_votes_2026": 133582,
+      "valid_votes_2026": 131034,
+      "invalid_votes_2026": 2548
     },
     {
       "county": "桃園市",
@@ -2044,16 +2404,28 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
+          "number": 2,
           "name": "張善政",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 647498,
+          "vote_share_pct": 55.68,
+          "mobilization_pct": 33.65,
+          "effective_mobilization_pct": 33.32,
+          "elected": true,
           "registered_on": "2026-09-01",
           "source_page": 1
         },
         {
+          "number": 1,
           "name": "黃世杰",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 515453,
+          "vote_share_pct": 44.32,
+          "mobilization_pct": 26.79,
+          "effective_mobilization_pct": 26.52,
+          "elected": false,
           "registered_on": "2026-09-02",
           "source_page": 1
         }
@@ -2160,9 +2532,13 @@
         "name": "張善政",
         "party": "中國國民黨",
         "votes": 647498,
+        "rate": 55.68,
         "vote_share_pct": 55.68,
         "mobilization_pct": 33.65
-      }
+      },
+      "total_votes_2026": 1174528,
+      "valid_votes_2026": 1162951,
+      "invalid_votes_2026": 11577
     },
     {
       "county": "嘉義縣",
@@ -2180,16 +2556,28 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
-          "name": "吳品叡",
+          "number": 2,
+          "name": "蔡易餘",
           "name_status": "readable",
-          "party": "無",
+          "party": "民主進步黨",
+          "votes": 149040,
+          "vote_share_pct": 55.87,
+          "mobilization_pct": 37.19,
+          "effective_mobilization_pct": 36.08,
+          "elected": true,
           "registered_on": "2026-09-03",
           "source_page": 1
         },
         {
-          "name": "蔡易餘",
+          "number": 1,
+          "name": "吳品叡",
           "name_status": "readable",
-          "party": "民主進步黨",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 117743,
+          "vote_share_pct": 44.13,
+          "mobilization_pct": 29.38,
+          "effective_mobilization_pct": 28.51,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 1
         }
@@ -2278,9 +2666,13 @@
         "name": "蔡易餘",
         "party": "民主進步黨",
         "votes": 149040,
+        "rate": 55.87,
         "vote_share_pct": 55.87,
         "mobilization_pct": 37.19
-      }
+      },
+      "total_votes_2026": 274977,
+      "valid_votes_2026": 266783,
+      "invalid_votes_2026": 8194
     },
     {
       "county": "新竹縣",
@@ -2298,24 +2690,42 @@
       "cands_2026_count": 3,
       "candidates_2026": [
         {
+          "number": 1,
           "name": "鄭朝方",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 174384,
+          "vote_share_pct": 57.35,
+          "mobilization_pct": 37.1,
+          "effective_mobilization_pct": 36.34,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
-          "name": "朱定瑀",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 2,
           "name": "徐欣瑩",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 122785,
+          "vote_share_pct": 40.38,
+          "mobilization_pct": 26.12,
+          "effective_mobilization_pct": 25.59,
+          "elected": false,
           "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 3,
+          "name": "朱定瑀",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 6888,
+          "vote_share_pct": 2.27,
+          "mobilization_pct": 1.47,
+          "effective_mobilization_pct": 1.44,
+          "elected": false,
+          "registered_on": "2026-09-02",
           "source_page": 1
         }
       ],
@@ -2433,9 +2843,13 @@
         "name": "鄭朝方",
         "party": "民主進步黨",
         "votes": 174384,
+        "rate": 57.35,
         "vote_share_pct": 57.35,
         "mobilization_pct": 37.1
-      }
+      },
+      "total_votes_2026": 310435,
+      "valid_votes_2026": 304057,
+      "invalid_votes_2026": 6378
     },
     {
       "county": "新竹市",
@@ -2453,23 +2867,41 @@
       "cands_2026_count": 3,
       "candidates_2026": [
         {
+          "number": 1,
           "name": "高虹安",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 129159,
+          "vote_share_pct": 57.44,
+          "mobilization_pct": 35.91,
+          "effective_mobilization_pct": 35.52,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 2
         },
         {
+          "number": 3,
           "name": "莊競程",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 89261,
+          "vote_share_pct": 39.7,
+          "mobilization_pct": 24.81,
+          "effective_mobilization_pct": 24.55,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 2
         },
         {
+          "number": 2,
           "name": "何志勇",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 6422,
+          "vote_share_pct": 2.86,
+          "mobilization_pct": 1.79,
+          "effective_mobilization_pct": 1.77,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 2
         }
@@ -2612,9 +3044,13 @@
         "name": "高虹安",
         "party": "無黨籍及未經政黨推薦",
         "votes": 129159,
+        "rate": 57.44,
         "vote_share_pct": 57.44,
         "mobilization_pct": 35.91
-      }
+      },
+      "total_votes_2026": 227292,
+      "valid_votes_2026": 224842,
+      "invalid_votes_2026": 2450
     },
     {
       "county": "連江縣",
@@ -2632,16 +3068,28 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
+          "number": 1,
           "name": "王忠銘",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 4494,
+          "vote_share_pct": 58.33,
+          "mobilization_pct": 39.58,
+          "effective_mobilization_pct": 38.48,
+          "elected": true,
           "registered_on": "2026-08-31",
           "source_page": 2
         },
         {
+          "number": 2,
           "name": "曹爾元",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 3211,
+          "vote_share_pct": 41.67,
+          "mobilization_pct": 28.28,
+          "effective_mobilization_pct": 27.49,
+          "elected": false,
           "registered_on": "2026-09-02",
           "source_page": 2
         }
@@ -2730,9 +3178,13 @@
         "name": "王忠銘",
         "party": "中國國民黨",
         "votes": 4494,
+        "rate": 58.33,
         "vote_share_pct": 58.33,
         "mobilization_pct": 39.58
-      }
+      },
+      "total_votes_2026": 7926,
+      "valid_votes_2026": 7705,
+      "invalid_votes_2026": 221
     },
     {
       "county": "金門縣",
@@ -2750,51 +3202,93 @@
       "cands_2026_count": 7,
       "candidates_2026": [
         {
-          "name": "洪和成",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
-          "name": "李文良",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
-          "name": "黃世團",
-          "name_status": "readable",
-          "party": "無",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 5,
           "name": "陳玉珍",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 28750,
+          "vote_share_pct": 63.5,
+          "mobilization_pct": 24.51,
+          "effective_mobilization_pct": 23.73,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
+          "number": 2,
+          "name": "李文良",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 13253,
+          "vote_share_pct": 29.27,
+          "mobilization_pct": 11.3,
+          "effective_mobilization_pct": 10.94,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 1,
           "name": "張國威",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1040,
+          "vote_share_pct": 2.3,
+          "mobilization_pct": 0.89,
+          "effective_mobilization_pct": 0.86,
+          "elected": false,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
+          "number": 6,
           "name": "梁文韜",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 763,
+          "vote_share_pct": 1.69,
+          "mobilization_pct": 0.65,
+          "effective_mobilization_pct": 0.63,
+          "elected": false,
           "registered_on": "2026-09-03",
           "source_page": 2
         },
         {
+          "number": 7,
+          "name": "黃世團",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 720,
+          "vote_share_pct": 1.59,
+          "mobilization_pct": 0.61,
+          "effective_mobilization_pct": 0.59,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 3,
+          "name": "洪和成",
+          "name_status": "readable",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 606,
+          "vote_share_pct": 1.34,
+          "mobilization_pct": 0.52,
+          "effective_mobilization_pct": 0.5,
+          "elected": false,
+          "registered_on": "2026-08-31",
+          "source_page": 1
+        },
+        {
+          "number": 4,
           "name": "張火木",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 145,
+          "vote_share_pct": 0.32,
+          "mobilization_pct": 0.12,
+          "effective_mobilization_pct": 0.12,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 2
         }
@@ -2991,9 +3485,13 @@
         "name": "陳玉珍",
         "party": "中國國民黨",
         "votes": 28750,
+        "rate": 63.5,
         "vote_share_pct": 63.5,
         "mobilization_pct": 24.51
-      }
+      },
+      "total_votes_2026": 46761,
+      "valid_votes_2026": 45277,
+      "invalid_votes_2026": 1484
     },
     {
       "county": "屏東縣",
@@ -3011,17 +3509,29 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
-          "name": "蘇清泉",
-          "name_status": "readable",
-          "party": "中國國民黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 2,
           "name": "周春米",
           "name_status": "readable",
           "party": "民主進步黨",
+          "votes": 271019,
+          "vote_share_pct": 61.46,
+          "mobilization_pct": 41.45,
+          "effective_mobilization_pct": 40.45,
+          "elected": true,
           "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "蘇清泉",
+          "name_status": "readable",
+          "party": "中國國民黨",
+          "votes": 169953,
+          "vote_share_pct": 38.54,
+          "mobilization_pct": 25.99,
+          "effective_mobilization_pct": 25.37,
+          "elected": false,
+          "registered_on": "2026-09-02",
           "source_page": 1
         }
       ],
@@ -3103,9 +3613,13 @@
         "name": "周春米",
         "party": "民主進步黨",
         "votes": 271019,
+        "rate": 61.46,
         "vote_share_pct": 61.46,
         "mobilization_pct": 41.45
-      }
+      },
+      "total_votes_2026": 451890,
+      "valid_votes_2026": 440972,
+      "invalid_votes_2026": 10918
     },
     {
       "county": "苗栗縣",
@@ -3123,17 +3637,29 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
-          "name": "陳品安",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 2,
           "name": "鍾東錦",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 176917,
+          "vote_share_pct": 62.21,
+          "mobilization_pct": 40.45,
+          "effective_mobilization_pct": 39.63,
+          "elected": true,
           "registered_on": "2026-09-03",
+          "source_page": 1
+        },
+        {
+          "number": 1,
+          "name": "陳品安",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 107461,
+          "vote_share_pct": 37.79,
+          "mobilization_pct": 24.57,
+          "effective_mobilization_pct": 24.07,
+          "elected": false,
+          "registered_on": "2026-09-02",
           "source_page": 1
         }
       ],
@@ -3257,9 +3783,13 @@
         "name": "鍾東錦",
         "party": "中國國民黨",
         "votes": 176917,
+        "rate": 62.21,
         "vote_share_pct": 62.21,
         "mobilization_pct": 40.45
-      }
+      },
+      "total_votes_2026": 290239,
+      "valid_votes_2026": 284378,
+      "invalid_votes_2026": 5861
     },
     {
       "county": "臺東縣",
@@ -3277,30 +3807,54 @@
       "cands_2026_count": 4,
       "candidates_2026": [
         {
-          "name": "陳瑩",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-09-02",
-          "source_page": 1
-        },
-        {
+          "number": 4,
           "name": "吳秀華",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 68845,
+          "vote_share_pct": 61.35,
+          "mobilization_pct": 39.91,
+          "effective_mobilization_pct": 39.0,
+          "elected": true,
           "registered_on": "2026-09-02",
           "source_page": 1
         },
         {
+          "number": 2,
+          "name": "陳瑩",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 40832,
+          "vote_share_pct": 36.39,
+          "mobilization_pct": 23.67,
+          "effective_mobilization_pct": 23.13,
+          "elected": false,
+          "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 1,
           "name": "李吳穎智",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1374,
+          "vote_share_pct": 1.22,
+          "mobilization_pct": 0.8,
+          "effective_mobilization_pct": 0.78,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 1
         },
         {
+          "number": 3,
           "name": "王志偉",
           "name_status": "readable",
-          "party": "無",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1162,
+          "vote_share_pct": 1.04,
+          "mobilization_pct": 0.67,
+          "effective_mobilization_pct": 0.66,
+          "elected": false,
           "registered_on": "2026-09-04",
           "source_page": 1
         }
@@ -3407,9 +3961,13 @@
         "name": "吳秀華",
         "party": "中國國民黨",
         "votes": 68845,
+        "rate": 61.35,
         "vote_share_pct": 61.35,
         "mobilization_pct": 39.91
-      }
+      },
+      "total_votes_2026": 114833,
+      "valid_votes_2026": 112213,
+      "invalid_votes_2026": 2620
     },
     {
       "county": "南投縣",
@@ -3427,17 +3985,29 @@
       "cands_2026_count": 2,
       "candidates_2026": [
         {
-          "name": "温世政",
-          "name_status": "readable",
-          "party": "民主進步黨",
-          "registered_on": "2026-08-31",
-          "source_page": 1
-        },
-        {
+          "number": 1,
           "name": "許淑華",
           "name_status": "readable",
           "party": "中國國民黨",
+          "votes": 169905,
+          "vote_share_pct": 62.5,
+          "mobilization_pct": 43.21,
+          "effective_mobilization_pct": 42.45,
+          "elected": true,
           "registered_on": "2026-09-02",
+          "source_page": 1
+        },
+        {
+          "number": 2,
+          "name": "温世政",
+          "name_status": "readable",
+          "party": "民主進步黨",
+          "votes": 101958,
+          "vote_share_pct": 37.5,
+          "mobilization_pct": 25.93,
+          "effective_mobilization_pct": 25.48,
+          "elected": false,
+          "registered_on": "2026-08-31",
           "source_page": 1
         }
       ],
@@ -3513,9 +4083,13 @@
         "name": "許淑華",
         "party": "中國國民黨",
         "votes": 169905,
+        "rate": 62.5,
         "vote_share_pct": 62.5,
         "mobilization_pct": 43.21
-      }
+      },
+      "total_votes_2026": 276683,
+      "valid_votes_2026": 271863,
+      "invalid_votes_2026": 4820
     }
   ],
   "results_year": 2026
