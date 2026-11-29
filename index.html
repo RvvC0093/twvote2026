@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="election-viewer-release" content="v87">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
-  <title>2026台灣縣市長選舉開票與催票率地圖</title>
+  <title>2026台灣選舉觀察</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:title" content="2026台灣縣市長選舉開票與催票率地圖">
+  <meta property="og:title" content="2026台灣選舉觀察">
   <meta property="og:description" content="整理 2026 年縣市長最終開票結果與 2014–2026 歷屆催票率村里分佈，提供互動地圖與獨立催票率圖表分頁對照。">
   <meta property="og:image" content="og.png">
   <link rel="stylesheet" href="style.css?release=v87&rev=7">
@@ -23,16 +23,16 @@
   <script src="app.js?release=v87&rev=7" defer></script>
 </head>
 <body data-map-theme="dark" class="observation-stage-active">
-  <noscript><link rel="stylesheet" href="noscript.css?release=v87&rev=7"><section class="noscript-message"><h1>2026台灣縣市長選舉開票與催票率地圖</h1><p>互動地圖、選區搜尋與資料面板需要 JavaScript。請在瀏覽器允許 JavaScript 後重新載入本頁。</p></section></noscript>
+  <noscript><link rel="stylesheet" href="noscript.css?release=v87&rev=7"><section class="noscript-message"><h1>2026台灣選舉觀察</h1><p>互動地圖、選區搜尋與資料面板需要 JavaScript。請在瀏覽器允許 JavaScript 後重新載入本頁。</p></section></noscript>
   <header class="topbar">
     <div class="topbar-brand">
-      <h1 id="app-title">2026台灣縣市長選舉開票與催票率地圖</h1>
+      <h1 id="app-title">2026台灣選舉觀察</h1>
       <span id="observation-meta" class="meta-pill" role="status" aria-live="polite">開票基準：中選會 2026-11-28 最終開票結果</span>
     </div>
 
     <!-- 主視圖分頁：地圖榜單 ｜ 催票率互動圖表 -->
     <div class="topbar-segmented topbar-main-tabs" role="group" aria-label="主要視圖分頁">
-      <button type="button" id="tab-view-map" class="segmented-btn active" aria-pressed="true">🗺️ 拉鋸地圖與榜單</button>
+      <button type="button" id="tab-view-map" class="segmented-btn active" aria-pressed="true">🗺️ 選情地圖與榜單</button>
       <button type="button" id="tab-view-charts" class="segmented-btn" aria-pressed="false">📈 催票率互動圖表</button>
     </div>
 
@@ -67,7 +67,7 @@
   </div>
 
   <main>
-    <section id="observation-panel" aria-label="拉鋸選情地圖與榜單">
+    <section id="observation-panel" aria-label="2026 選情地圖與榜單">
       <div class="observation-layout">
         <!-- 主地圖區 -->
         <section class="observation-map-card" aria-label="行政區地圖導航">

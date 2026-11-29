@@ -9,7 +9,7 @@
   const allowsOffice = office => offices.includes(office);
   return Object.freeze({
     id: 'mayor', council: false, offices, allowsOffice,
-    title: '2026台灣縣市長選舉開票與催票率地圖',
+    title: '2026台灣選舉觀察',
     acceptSearch: record => /^#\/mayor(?:\/|\?|$)/.test(record.route || '') && (!record.office || allowsOffice(record.office)),
     redirectRoute(parsed, navigation) {
       if (parsed.office === 'mayor' || parsed.office === 'charts') return null;
